@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0a08;
+  --color-panel: #15130f;
+  --color-gold: #d0ab68;
+  --color-cream: #f4efe4;
+
+  --font-sans: var(--font-body), sans-serif;
+  --font-serif: var(--font-display), serif;
+
+  --animate-rise: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
+
+  --transition-default: 0.3s ease;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-16px) rotate(3deg);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  section {
+    scroll-margin-top: 5rem;
+  }
+  body {
+    @apply bg-ink text-cream font-sans antialiased;
+  }
+}
+
+@layer components {
+  /* .btn {
+    @apply inline-block rounded-full bg-gold px-7 py-3.5 font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_40px_-10px] hover:shadow-gold;
+  } */
+  .wrap {
+    @apply mx-auto max-w-6xl px-6;
+  }
+  .title {
+    @apply font-serif text-4xl md:text-5xl;
+  }
+  .reveal {
+    @apply translate-y-8 opacity-0 transition duration-700 ease-out;
+  }
+  .reveal.show {
+    @apply translate-y-0 opacity-100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+::selection {
+  background: var(--color-gold);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  background: black;
+  width: 5px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-gold);
+}
+
+@utility bg-gold-clr-ink {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+@utility bg-ink-clr-gold {
+  color: var(--color-gold);
+  background: var(--color-ink);
+}
+@utility transition-default {
+  transition: var(--transition-default);
+}
+
+@utility btn {
+  cursor: pointer;
+  padding: 12px 16px;
+  border-radius: calc(infinity* 1px);
+
+  transition: var(--transition-default);
+
+  font-weight: 600;
+}
+
+@utility hover-raise {
+  transform: translateY(0);
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@utility shine-btn {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+
+    width: 10px;
+    height: 120%;
+
+    background-color: white;
+
+    position: absolute;
+    left: 0%;
+    top: 50%;
+
+    transform: translate(-200%, -50%) rotate(15deg);
+    transition: var(--transition-default);
+    filter: blur(4px);
+  }
+
+  &:hover::before {
+    left: 100%;
+    transform: translate(200%, -50%) rotate(15deg);
+  }
+}
